@@ -1,0 +1,34 @@
+@extends('layouts.admin')
+
+@section('title', 'إنشاء دور | لوحة الإدارة')
+
+@section('content')
+<div class="mx-auto max-w-4xl">
+    <a href="{{ route('admin.roles.index') }}" class="text-sm font-bold text-sky-800 hover:text-sky-950">العودة إلى الأدوار</a>
+    <section class="form-panel mt-5">
+        <span class="section-kicker">إدارة الوصول</span>
+        <h1 class="section-title">إنشاء دور جديد</h1>
+        <p class="mt-2 text-sm leading-6 text-slate-600">اختر اسماً داخلياً ثابتاً، ثم حدد الصلاحيات المطلوبة. يمكن تعيين الدور للموظفين بعد حفظه.</p>
+        <form method="POST" action="{{ route('admin.roles.store') }}" class="mt-7 space-y-6">
+            @csrf
+            <div class="grid gap-5 sm:grid-cols-2">
+                <div><label class="form-label" for="name">المعرّف الداخلي</label><input class="form-input" id="name" name="name" value="{{ old('name') }}" placeholder="مثال: operations_staff" pattern="[a-z][a-z0-9_]*" required><p class="form-help">أحرف إنجليزية صغيرة وأرقام وشرطة سفلية فقط، ويبدأ بحرف.</p></div>
+                <div><label class="form-label" for="label_ar">اسم الدور بالعربية</label><input class="form-input" id="label_ar" name="label_ar" value="{{ old('label_ar') }}" maxlength="120" required></div>
+            </div>
+            <div><label class="form-label" for="description">وصف الدور</label><textarea class="form-input min-h-24" id="description" name="description" maxlength="500">{{ old('description') }}</textarea></div>
+            <fieldset>
+                <legend class="form-heading">الصلاحيات</legend>
+                <div class="mt-3 grid gap-3 sm:grid-cols-2">
+                    @foreach ($permissions as $permission)
+                        <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm transition hover:border-sky-300 hover:bg-sky-50">
+                            <input class="mt-1 h-4 w-4 accent-sky-700" type="checkbox" name="permission_ids[]" value="{{ $permission->id }}" @checked(in_array($permission->id, old('permission_ids', [])))>
+                            <span><strong class="block text-slate-900">{{ $permission->label_ar }}</strong><small class="mt-1 block font-mono text-xs text-slate-600">{{ $permission->name }}</small></span>
+                        </label>
+                    @endforeach
+                </div>
+            </fieldset>
+            <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end"><a href="{{ route('admin.roles.index') }}" class="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 px-5 text-sm font-bold text-slate-700">إلغاء</a><button class="min-h-11 rounded-xl bg-[#071b3a] px-6 text-sm font-bold text-white transition hover:bg-[#0b2a57]" type="submit">حفظ الدور</button></div>
+        </form>
+    </section>
+</div>
+@endsection

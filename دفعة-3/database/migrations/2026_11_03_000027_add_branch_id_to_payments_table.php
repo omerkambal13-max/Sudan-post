@@ -1,0 +1,29 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('payments', function (Blueprint $table): void {
+            $table->foreignId('branch_id')
+                ->nullable()
+                ->after('shipment_id')
+                ->constrained('branches')
+                ->restrictOnDelete();
+            $table->index(['branch_id', 'status']);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('payments', function (Blueprint $table): void {
+            $table->dropForeign(['branch_id']);
+            $table->dropIndex(['branch_id', 'status']);
+            $table->dropColumn('branch_id');
+        });
+    }
+};

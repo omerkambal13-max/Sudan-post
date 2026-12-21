@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source "../**/*.blade.php";
+@source "../**/*.js";
+@source "../**/*.vue";
+
+@theme {
+    --font-sans: 'Cairo', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+    body { font-family: 'Cairo', ui-sans-serif, system-ui, sans-serif; }
+}
+
+@layer components {
+    .brand-mark { @apply flex h-10 w-10 items-center justify-center rounded-xl bg-sky-400 text-xl font-extrabold text-[#071b3a] shadow-lg shadow-sky-950/20; }
+    .hero-shell {
+        @apply relative overflow-hidden bg-[#071b3a];
+        background-image:
+            linear-gradient(90deg, rgba(7, 27, 58, .08) 0%, rgba(7, 27, 58, .30) 43%, rgba(7, 27, 58, .92) 72%, #071b3a 100%),
+            url('/background.jpg');
+        background-position: center 38%;
+        background-repeat: no-repeat;
+        background-size: cover;
+        isolation: isolate;
+    }
+    .hero-shell::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: linear-gradient(180deg, rgba(7, 27, 58, .04), rgba(7, 27, 58, .24));
+        pointer-events: none;
+    }
+    .hero-shell > div {
+        position: relative;
+        z-index: 1;
+    }
+    .eyebrow { @apply inline-flex items-center gap-2 rounded-full border border-sky-300/20 bg-sky-300/10 px-3 py-1.5 text-xs font-bold text-sky-200; }
+    .hero-orbit { @apply absolute rounded-full border border-sky-300/10; }
+    .orbit-one { width: 360px; height: 360px; right: 2rem; top: 1rem; }
+    .orbit-two { width: 240px; height: 240px; right: 6rem; top: 5rem; }
+    .route-line { @apply absolute left-2 right-2 top-1/2 h-px bg-gradient-to-l from-emerald-300 via-sky-300 to-sky-300; }
+    .route-dot { @apply relative z-[1] h-3 w-3 rounded-full ring-4 ring-[#0b2a57]; }
+    .section-kicker { @apply text-xs font-extrabold uppercase tracking-[.18em] text-sky-700; }
+    .section-title { @apply mt-2 text-3xl font-extrabold tracking-tight text-slate-900; }
+    .service-card { @apply rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-sky-200 hover:shadow-xl hover:shadow-sky-100/50; }
+    .service-card h3 { @apply mt-5 text-lg font-bold text-slate-900; }
+    .service-card p { @apply mt-2 text-sm leading-7 text-slate-500; }
+    .service-icon { @apply flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50 text-xl font-bold text-sky-700; }
+    .status-pill { @apply inline-flex rounded-full border border-emerald-300/30 bg-emerald-400/15 px-4 py-2 text-xs font-bold text-emerald-200; }
+    .info-tile { @apply rounded-xl bg-slate-50 p-4; }
+    .info-tile span { @apply block text-xs text-slate-400; }
+    .info-tile strong { @apply mt-1 block text-sm text-slate-800; }
+    .timeline { @apply border-r-2 border-slate-100 pr-6; }
+    .timeline-item { @apply relative pb-8 last:pb-0; }
+    .timeline-dot { @apply absolute -right-[31px] top-1 h-3 w-3 rounded-full border-2 border-white bg-sky-600 ring-2 ring-sky-100; }
+    .form-panel { @apply rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7; }
+    .form-heading { @apply text-base font-extrabold text-slate-900; }
+    .form-label { @apply mb-2 block text-sm font-bold text-slate-700; }
+    .form-input { @apply min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-800 outline-none transition focus:border-sky-500 focus:bg-white focus:ring-4 focus:ring-sky-100; }
+    .form-help { @apply mt-2 text-xs text-slate-400; }
+}
